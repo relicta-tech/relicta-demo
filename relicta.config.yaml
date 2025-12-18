@@ -1,0 +1,59 @@
+# Relicta Configuration for Demo Project
+# See: https://github.com/relicta-tech/relicta
+
+# Versioning strategy
+versioning:
+  strategy: conventional  # Use conventional commits for version bumps
+  tag_prefix: v           # Version tags like v1.0.0
+  initial_version: 0.1.0  # Starting version if no tags exist
+
+# Changelog generation
+changelog:
+  enabled: true
+  file: CHANGELOG.md
+  template: default
+  sections:
+    - type: feat
+      title: "🚀 Features"
+    - type: fix
+      title: "🐛 Bug Fixes"
+    - type: docs
+      title: "📚 Documentation"
+    - type: perf
+      title: "⚡ Performance"
+    - type: refactor
+      title: "♻️ Refactoring"
+    - type: test
+      title: "🧪 Tests"
+    - type: chore
+      title: "🔧 Maintenance"
+
+# AI-powered release notes
+ai:
+  enabled: false  # Set to true and provide API key for AI features
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.7
+
+# Plugin configuration
+plugins:
+  - name: github
+    enabled: true
+    config:
+      # Release settings
+      draft: false
+      prerelease: false
+      generate_notes: true
+
+      # Assets to upload (if you build binaries)
+      assets:
+        - "dist/*.tar.gz"
+        - "dist/*.zip"
+
+# Governance settings (CGP)
+governance:
+  enabled: false  # Enable for human-in-the-loop approval
+  strict_mode: false
+  auto_approve_threshold: 0.3
+  require_human_for_breaking: true
+  require_human_for_security: true
